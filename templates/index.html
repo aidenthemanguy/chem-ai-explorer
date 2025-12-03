@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8" />
+  <title>Chem AI Explorer</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <!-- 3Dmol.js for 3D visualization -->
+  <script src="https://3Dmol.csb.pitt.edu/build/3Dmol.js"></script>
+</head>
+
+<body>
+  <header>
+    <h1>Chem AI Explorer</h1>
+    <p>Type a molecule name. I’ll analyze it with a neural network and show what it looks like.</p>
+  </header>
+
+  <main>
+    <section class="input-panel">
+      <label for="nameInput">Molecule name:</label>
+      <div class="input-row">
+        <input id="nameInput" list="moleculeExamples"
+               placeholder="e.g. ethanol, acetone, caffeine, citric acid, benzene, DMSO" />
+
+        <select id="modeSelect">
+          <option value="both">Summary + Detailed</option>
+          <option value="short">Short summary only</option>
+          <option value="detailed">Detailed explanation only</option>
+        </select>
+
+        <button id="searchBtn" onclick="analyzeMolecule()">Analyze</button>
+      </div>
+      <small style="color:#6b7280;">
+        Examples: water, methane, methanol, ethanol, acetone, acetic acid, lactic acid, phenol,
+        aniline, nitrobenzene, acetonitrile, DMSO, glycine, alanine, citric acid, caffeine, benzene, toluene...
+      </small>
+      <p id="status" class="status"></p>
+
+      <!-- datalist of common molecules -->
+      <datalist id="moleculeExamples">
+        <option value="water"></option>
+        <option value="methane"></option>
+        <option value="ethanol"></option>
+        <option value="methanol"></option>
+        <option value="propanol"></option>
+        <option value="isopropanol"></option>
+        <option value="acetone"></option>
+        <option value="acetic acid"></option>
+        <option value="lactic acid"></option>
+        <option value="ethyl acetate"></option>
+        <option value="acetamide"></option>
+        <option value="benzene"></option>
+        <option value="toluene"></option>
+        <option value="phenol"></option>
+        <option value="aniline"></option>
+        <option value="nitrobenzene"></option>
+        <option value="pyridine"></option>
+        <option value="acetonitrile"></option>
+        <option value="dimethyl sulfoxide"></option>
+        <option value="DMSO"></option>
+        <option value="glycine"></option>
+        <option value="alanine"></option>
+        <option value="citric acid"></option>
+        <option value="caffeine"></option>
+        <option value="chloroform"></option>
+      </datalist>
+    </section>
+
+   <section class="layout">
+  <div class="card">
+    <h2>AI Description</h2>
+    <pre id="description" class="description-box">
+Enter a molecule name to begin.
+    </pre>
+  </div>
+
+  <div class="card">
+    <h2>2D Structure</h2>
+    <div class="img-container">
+      <p id="imgPlaceholder" class="img-placeholder">
+        The 2D structure will appear here after analysis.
+      </p>
+      <img id="molImage" alt="2D structure" style="display:none;" />
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>3D Structure</h2>
+    <div id="viewer3d" class="viewer3d-container"></div>
+    <p id="viewer3dMessage" class="img-placeholder">
+      The 3D structure will appear here after analysis (if available from PubChem).
+    </p>
+  </div>
+</section>
+
+
+    <!-- About / Disclaimer card -->
+    <section style="margin-top:1.5rem;">
+      <div class="card">
+        <h2>About This Project</h2>
+        <p>
+          <strong>Chem AI Explorer</strong> is a local web app created by <strong>Aiden</strong> that combines
+          RDKit chemistry tools with small neural networks trained on molecular descriptors.
+        </p>
+        <ul>
+          <li>Converts molecule names to structures (SMILES) using a local dictionary and PubChem.</li>
+          <li>Computes descriptors (molecular weight, TPSA, logP, rotatable bonds, rings, etc.).</li>
+          <li>Uses neural networks to predict aqueous solubility and polarity classes.</li>
+          <li>Analyzes functional groups and generates human-readable chemistry explanations.</li>
+        </ul>
+        <p style="font-size:0.9rem; color:#6b7280;">
+          This tool is designed for learning and intuition-building. It is <strong>not</strong> a source of
+          authoritative safety data. For experiments or real lab work, always consult textbooks, your teacher,
+          and official Safety Data Sheets (SDS).
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
+
+
+
+

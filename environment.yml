@@ -1,0 +1,13 @@
+name: chem_ai
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - rdkit
+  - numpy
+  - pandas
+  - flask
+  - requests
+  - pip
+  - pip:
+      - tensorflow
